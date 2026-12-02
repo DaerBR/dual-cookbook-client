@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "prepare": "husky && (chmod +x .husky/_/* 2>/dev/null || true)",
-    "updates": "npm-check-updates  --interactive --format group"
+    "updates": "npm-check-updates  --interactive --format group",
+    "sonar": "sonar-scanner-npm"
   },
   "lint-staged": {
     "**/*.{ts,tsx}": [
@@ -46,6 +47,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.4",
     "@fortawesome/fontawesome-common-types": "^7.3.1",
+    "@sonar/scan": "^5.1.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

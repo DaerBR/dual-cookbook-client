@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import type { UseFormReturn } from 'react-hook-form';
 import { FormProvider, useFormState } from 'react-hook-form';
 import type { BaseSyntheticEvent, CSSProperties, ReactNode, SubmitEvent } from 'react';
@@ -20,7 +21,10 @@ export const Form = ({ children, disableHiddenSubmit, form, onSubmit, formStyles
 			return;
 		}
 
-		onSubmit?.(event);
+		Promise.resolve(onSubmit?.(event)).catch((error: unknown) => {
+			console.error(error);
+			toast.error('Не вдалося надіслати форму.');
+		});
 	};
 
 	return (

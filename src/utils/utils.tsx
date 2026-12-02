@@ -78,7 +78,7 @@ export const getBase64OfFile = (file: File): Promise<string> =>
 		const reader = new FileReader();
 		reader.readAsDataURL(file);
 		reader.onload = () => resolve((reader.result as string).split('base64,')[1]);
-		reader.onerror = (error) => reject(error);
+		reader.onerror = () => reject(reader.error ?? new Error('Failed to read file.'));
 	});
 
 /**
